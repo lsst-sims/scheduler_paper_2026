@@ -286,7 +286,6 @@ The LSST is planned to include several deep drilling fields. xxx--each DDF, mayb
 
 First, we set a desired total number of DDF sequences, a minimum visit depth, and season length. We compute an expected nominal depth for each DDF in 15 minute intervals for the length of the expected survey. We define a desired cumulative number of observations, then schedule DDF sequences to match the desired cumulative distribution under the constraint that the depth be above some value. Each DDF is scheduled independently, and we take no special precautions to prevent collisions between DDF observations. 
 
-XXX--I think this is one potential sequence per night, and then we place it at the optimal time in the night? maybe add a plot of the desired and best fit cumulative observation count.
 
 XXX--roman observations.
 
@@ -317,6 +316,15 @@ XXX--roman observations.
     \plotone{plots/ddf_depth.pdf}
     \caption{Example of our Deep Drilling Field scheduling. Here, we find the best fit schedule for distributing 60 COSMOS DDF sequences in a 225 day observing season, given the constraint that observations should be deeper than 23.5 mag in $g$. The plot on the left shows the ideal uniform cadence along with the best-fit cadence. The plot on the right shows the expected image depth for the COSMOS field over time (under the assumption of typical 0.7$\arcsec$ seeing at zenith). Red points mark times and depths when DDF sequences are scheduled.}
     \label{fig:ddf_examples}
+    \epsscale{1}
+\end{figure}
+
+
+\begin{figure}
+    \epsscale{0.5}
+    \plotone{plots/ddf_presched.pdf}
+    \caption{Pre-scheduled DDF observations over time. The COSMOS field is observed deep early to provide an opportunity to coadd the field high depth so adjustments can be made to the observing strategy if issues are discovered.}
+    \label{fig:ddf_presched}
     \epsscale{1}
 \end{figure}
 
