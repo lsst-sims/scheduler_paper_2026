@@ -59,7 +59,7 @@
 \email{yoachim@uw.edu}
 
 \author[0000-0003-2874-6464]{Peter Yoachim}
-\affiliation{Department of Astronomy and the DiRAC Institute, University of Washington, Seattle, WA 98195, USA}
+\affiliation{NSF–DOE Vera C. Rubin Observatory/Department of Astronomy and the DiRAC Institute, University of Washington, Seattle, WA 98195, USA}
 
 \author[0000-0001-5916-0031]{R. Lynne Jones}
 \affiliation{Rubin Observatory, 950 N. Cherry Ave., Tucson, AZ 85719, USA}
@@ -135,9 +135,9 @@ early attempts at simulating and scheduling Rubin \citet{Delgado2014, Delgado201
 
 Elahe's paper \citet{Naghib2019}, Daniel's paper \citep{Rothchild2019}
 
-Throughout this paper we adopt the LSST nomenclature of a "visit" being potentially multiple exposures at a single location while each of those exposures is refered to as a "snap". Rubin processing typically combines snaps from a visit before running things like transient detection.
+Throughout this paper we adopt the LSST nomenclature of a "visit" being potentially multiple exposures at a single location while each of those exposures is referred to as a "snap". Rubin processing typically combines snaps from a visit before running things like transient detection.
 
-The latest simulation \citet{v4.3}.
+The latest simulation \citet{v5.1}.
 
 \section{Model Observatory}\label{sec:model_obs}
 
@@ -150,9 +150,8 @@ The kinematic model computes the time in takes for various motions including
     \item{Altitude motion of the dome mounted wind screen}
     \item{Altitude and azimuthal motions of the telescope}
     \item{Rotational motion of the camera}
-    \item{Filter change time}
+    \item{Filter changer motion}
     \item{Telescope settle times}
-    \item{Filter change}
     \item{Shutter motion during a visit}
     \item{Open and closed optics loop delays}
 \end{itemize}
@@ -261,11 +260,15 @@ Maybe a section on how the code is organized?
 
 Two flavors of observation objects, normal and pre-scheduled. 
 
-Once an observations is completed, all the relevant metadata of the is filled in.
+Once an observation is completed by the model observatory, all the relevant metadata is filled in.
 
 \subsection{Conditions}
 
-The Conditions object is a data class that holds the current time, 
+The Conditions object is primarily a data class for storing information about the weather and state of the telescope. 
+
+The Conditions object also includes methods for computing and caching derived quantities, such as full sky maps of the hour angle, altitude, azimuth, airmass, and parallactic angle. Example plots of Conditions object quantities are shown in Figure~\ref{fig:conditions}.
+
+
 
 \subsection{Survey}
 
@@ -295,6 +298,7 @@ XXX--roman observations.
         \begin{tabular}{lrr}
             \toprule
             Short Name & RA & Dec \\
+            & deg & deg \\
             \midrule
             Roman bulge  & 268.708 & -28.975 \\
             ELAISS1 & 9.450 & -44.025 \\
@@ -305,7 +309,7 @@ XXX--roman observations.
             EDFS b & 63.600 & -47.600 \\
             \bottomrule
             \end{tabular}
-    \caption{Adopted locations for special locations.}
+    \caption{Adopted coordinates for special locations.}
     \label{tab:ddf_loc}
 \end{table}
 
@@ -342,7 +346,7 @@ xxx--discussion of how we construct the desired footprint as a function of time.
 
 Most astronomical surveys define a fixed set of fields (e.g., DES xxx-cite). Early attempts at scheduling LSST used fixed fields, but this leads to an issue of how to optimally dither pointings to fill chip and raft gaps, as well as distribute field overlap regions. 
 
-Rather than use a fixed set of specific pointings, we adopt a full-sky tesselation and then randomize the orientation of that tesselation nightly as first proposed in \citet{Rothchild2019}. On any given night, there are XXX potential coordinates the telescope could be pointed to, but those positions will not be reused on subsequent nights.
+Rather than using a fixed set of specific pointings, we adopt a full-sky tesselation and then randomize the orientation of that tesselation nightly, as first proposed in \citet{Rothchild2019}. On any given night, there are XXX potential coordinates the telescope could be pointed to, but those positions will not be reused on subsequent nights.
 
 Figure~\ref{fig:tesselation} illustrates our nightly dithering scheme. \citet{Awan2016} for discussion of dithering strategies. 
 
@@ -353,6 +357,7 @@ Figure~\ref{fig:tesselation} illustrates our nightly dithering scheme. \citet{Aw
     \epsscale{1}
     \caption{Examples of how the sky tesselation is rotated on different nights. Figures show a gnomic projection of the south celectial pole for declinations below -60 degrees. In the top panels, we color HEALpixels based on which pointing they would be assigned to. Bottom panels show the overlaps between pointings. Night 1 of the survey is on the left, while night 5 is on the right. \label{fig:tesselation}}
 \end{figure}
+
 
 xxx--This might be a place to point out that we use truncated float comparisons throughout the code to ensure the results are repeatable cross-platform. Values are typically scaled up by $10^5$\ and then rounded to an integer before comparisons are made. By convention, basis functions and associated weights are kept around order unity.
 
